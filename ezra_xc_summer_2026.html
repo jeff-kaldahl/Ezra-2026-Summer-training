@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ezra XC Summer Training 2026</title>
+  <style>
+    :root {
+      --ink: #152018;
+      --muted: #5d6a62;
+      --paper: #f7f5ef;
+      --panel: #ffffff;
+      --line: #d9d6ca;
+      --green: #1e6f50;
+      --green-soft: #dff2e8;
+      --blue: #275a8f;
+      --blue-soft: #e1edf8;
+      --gold: #8a6612;
+      --gold-soft: #fbf0c8;
+      --red: #9f332b;
+      --red-soft: #f8dfdc;
+      --shadow: 0 18px 46px rgba(21, 32, 24, 0.12);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.75), rgba(247,245,239,0.96)),
+        repeating-linear-gradient(90deg, rgba(30,111,80,0.055) 0 1px, transparent 1px 84px),
+        var(--paper);
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 7px;
+      min-height: 40px;
+      padding: 0 12px;
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+
+    button:hover {
+      border-color: #9fb5a8;
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+      font-weight: 700;
+    }
+
+    button.ghost {
+      background: transparent;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fffefa;
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 9px 10px;
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold-soft);
+      font-weight: 900;
+      letter-spacing: 0;
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.5rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .date-control {
+      display: grid;
+      gap: 5px;
+      min-width: 180px;
+    }
+
+    .date-control label,
+    .field label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .today-card,
+    .analytics,
+    .reference,
+    .week-card,
+    .principles {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .today-card {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .today-main {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .today-title {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 3.15rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .today-subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      font-weight: 650;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 850;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge.easy { color: var(--green); background: var(--green-soft); }
+    .badge.tempo, .badge.workout { color: var(--blue); background: var(--blue-soft); }
+    .badge.long { color: var(--gold); background: var(--gold-soft); }
+    .badge.rest { color: var(--muted); background: #eeece4; }
+    .badge.tt { color: var(--red); background: var(--red-soft); }
+    .badge.outline { background: transparent; border-color: var(--line); color: var(--muted); }
+
+    .instructions {
+      margin: 0;
+      color: #26342b;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .instruction-block {
+      display: grid;
+      gap: 10px;
+      color: #26342b;
+    }
+
+    .instruction-section {
+      border-left: 3px solid #c8d8cd;
+      padding-left: 12px;
+    }
+
+    .instruction-section h3 {
+      margin: 0 0 4px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green);
+    }
+
+    .instruction-section ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.45;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .completion {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .analytics {
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .analytics h2,
+    .reference h2,
+    .schedule h2,
+    .principles h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px;
+      background: #fffefa;
+      min-height: 86px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.65rem;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .meter {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e9e5da;
+    }
+
+    .meter div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), #d0a320);
+      transition: width 220ms ease;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 22px 0 14px;
+    }
+
+    .tab {
+      min-height: 38px;
+      font-weight: 750;
+    }
+
+    .tab[aria-pressed="true"] {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+
+    .schedule {
+      margin-top: 24px;
+    }
+
+    .schedule-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 14px;
+    }
+
+    .week-card {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .week-card.is-current {
+      border-color: var(--green);
+      box-shadow: 0 18px 52px rgba(30, 111, 80, 0.18);
+    }
+
+    .week-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .week-title {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .week-meta {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .day-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .day {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 9px;
+      align-items: center;
+      background: #fffefa;
+    }
+
+    .day.today {
+      border-color: var(--green);
+      background: #f5fbf7;
+    }
+
+    .day.done {
+      background: #f0f5ef;
+    }
+
+    .check {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--green);
+    }
+
+    .day-title {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .day-title strong {
+      font-size: 0.95rem;
+    }
+
+    .day p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+
+    .mini {
+      min-height: 32px;
+      padding: 0 9px;
+      font-size: 0.84rem;
+    }
+
+    .reference,
+    .principles {
+      margin-top: 18px;
+      padding: 18px;
+    }
+
+    .reference-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pace {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fffefa;
+    }
+
+    .pace h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+
+    .pace p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .principles ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: #344139;
+      line-height: 1.5;
+    }
+
+    dialog {
+      width: min(560px, calc(100vw - 28px));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0;
+      box-shadow: var(--shadow);
+    }
+
+    dialog::backdrop {
+      background: rgba(12, 18, 14, 0.42);
+    }
+
+    .modal {
+      padding: 18px;
+      display: grid;
+      gap: 13px;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 1.22rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      border: 1px dashed #bfb9a8;
+      border-radius: 8px;
+      padding: 18px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.65);
+      font-weight: 650;
+    }
+
+    @media (max-width: 860px) {
+      .topbar,
+      .schedule-head,
+      .today-main {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero,
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        justify-content: stretch;
+      }
+
+      .date-control,
+      .toolbar button {
+        flex: 1 1 150px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shell {
+        padding: 18px 12px 34px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .day {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .day .mini {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">XC</div>
+        <div>
+          <h1>Ezra XC Summer 2026</h1>
+      <p>Target: sub-18:00 5K. Plan dates: May 4 to Aug 16, 2026.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="date-control">
+          <label for="datePicker">Workout date</label>
+          <input id="datePicker" type="date" min="2026-05-04" max="2026-08-16">
+        </div>
+        <button id="todayButton" type="button">Today</button>
+        <button id="exportButton" type="button">Export CSV</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <article class="today-card" id="todayCard"></article>
+        <aside class="analytics">
+          <h2>Progress</h2>
+          <div class="meter" aria-label="Plan completion"><div id="completionMeter"></div></div>
+          <div class="stats">
+            <div class="stat"><strong id="doneCount">0</strong><span>completed workouts</span></div>
+            <div class="stat"><strong id="plannedCount">0</strong><span>scheduled workouts</span></div>
+            <div class="stat"><strong id="minutesDone">0</strong><span>completed minutes</span></div>
+            <div class="stat"><strong id="missedCount">0</strong><span>past due incomplete</span></div>
+          </div>
+          <button id="resetButton" class="ghost" type="button">Reset all saved progress</button>
+        </aside>
+      </section>
+
+      <nav class="tabs" aria-label="Schedule filters">
+        <button class="tab" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="tab" type="button" data-filter="current">Current week</button>
+        <button class="tab" type="button" data-filter="hard">Hard days</button>
+        <button class="tab" type="button" data-filter="incomplete">Incomplete</button>
+      </nav>
+
+      <section class="schedule">
+        <div class="schedule-head">
+          <div>
+            <p class="eyebrow">Schedule</p>
+            <h2>15-week summer training plan</h2>
+          </div>
+          <p class="week-meta">Final rhythm: Monday-Sunday weeks, Wednesday optional recovery, Sunday rest.</p>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+      </section>
+
+      <section class="reference">
+        <p class="eyebrow">Reference</p>
+        <h2>Effort and pace guide</h2>
+        <div class="reference-grid">
+          <div class="pace"><h3>Easy / Long</h3><p>Effort 4-5/10. About 7:30-8:30 per mile. Fully conversational and never breathless.</p></div>
+          <div class="pace"><h3>Tempo</h3><p>Effort 7-8/10. About 6:10-6:20 per mile. Comfortably hard: a few words, not full sentences.</p></div>
+          <div class="pace"><h3>Intervals</h3><p>Effort 8-9/10. About 5:35-5:50 per mile. Hard but controlled, with the first rep feeling easiest.</p></div>
+          <div class="pace"><h3>Strides</h3><p>20 seconds of smooth fast running with full recovery between reps. Stay relaxed. Do not sprint.</p></div>
+          <div class="pace"><h3>5K Time Trial</h3><p>Warm-Up: 10 min easy jog. Race: 5K hard controlled effort. Cool-Down: 10 min easy jog.</p></div>
+        </div>
+      </section>
+
+      <section class="principles">
+        <p class="eyebrow">Rules</p>
+        <h2>Training principles</h2>
+        <ul>
+          <li>Keep about 80% of weekly time easy. Hard sessions are the exception.</li>
+          <li>Run before 7 AM or after 7 PM in June and July heat. Use effort, not pace, on hot or humid days.</li>
+          <li>Drink 16-20 oz water before every run, and use electrolytes when it is hot.</li>
+          <li>Formal workouts use a 10 min easy jog warm-up and a 10 min easy jog cool-down.</li>
+          <li>If it feels wrong, skip the hard workout and run easy instead. Two hard days in a row is an injury risk.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="workoutDialog">
+    <form class="modal" method="dialog">
+      <h2 id="modalTitle">Workout</h2>
+      <div id="modalDetails" class="instructions"></div>
+      <div class="action-grid">
+        <div class="field">
+          <label for="modalMinutes">Actual minutes</label>
+          <input id="modalMinutes" type="number" min="0" step="1">
+        </div>
+        <div class="field">
+          <label for="modalResult">TT result</label>
+          <input id="modalResult" placeholder="18:42">
+        </div>
+        <div class="field">
+          <label for="modalRpe">Felt like</label>
+          <select id="modalRpe">
+            <option value="">Choose</option>
+            <option>Easy</option>
+            <option>Good</option>
+            <option>Hard</option>
+            <option>Too hard</option>
+            <option>Skipped</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="modalNotes">Notes</label>
+        <textarea id="modalNotes" placeholder="How did it go? Shoes, weather, route, anything sore?"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button value="cancel" type="submit">Close</button>
+        <button id="modalSave" class="primary" value="default" type="button">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const plan = [
+      { week: 1, phase: "Aerobic Base", start: "2026-05-01", end: "2026-05-07", total: 130, flags: [], days: [
+        ["Mon", "Easy", "25 min easy", "Effort 4-5/10. Fully conversational.", 25],
+        ["Tue", "Easy", "30 min easy + strides", "Effort 5/10. 4 x 20 sec strides at effort 8/10.", 30],
+        ["Wed", "Rest", "Rest or walk", "Off feet. Full recovery.", 0],
+        ["Thu", "Easy", "30 min easy", "Effort 4-5/10. Steady and relaxed.", 30],
+        ["Fri", "Long Run", "65 min long run", "Effort 4/10. Just cover the time. Never breathless.", 65],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 2, phase: "Aerobic Base", start: "2026-05-08", end: "2026-05-14", total: 145, flags: [], days: [
+        ["Mon", "Easy", "25 min easy", "Effort 4-5/10. Conversational.", 25],
+        ["Tue", "Easy", "35 min easy + strides", "Effort 5/10. 4 x 20 sec strides at effort 8/10.", 35],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Easy", "30 min easy", "Effort 4-5/10. Relaxed.", 30],
+        ["Fri", "Long Run", "70 min long run", "Effort 4/10. Relaxed. No pace pressure.", 70],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 3, phase: "Aerobic Base", start: "2026-05-15", end: "2026-05-21", total: 160, flags: [], days: [
+        ["Mon", "Easy", "25 min easy", "Effort 4-5/10. Conversational.", 25],
+        ["Tue", "Easy", "40 min easy + strides", "Effort 5/10. 6 x 20 sec strides at effort 8/10.", 40],
+        ["Wed", "Rest", "Rest or cross-train", "Optional 30 min bike/swim. No impact.", 0],
+        ["Thu", "Easy", "40 min easy", "Effort 5/10. Still fully conversational.", 40],
+        ["Fri", "Long Run", "70 min long run", "Effort 4/10. Add rolling terrain if available.", 70],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 4, phase: "Aerobic Base", start: "2026-05-22", end: "2026-05-28", total: 130, flags: ["Recovery"], days: [
+        ["Mon", "Rest", "Rest", "Recovery week. Back off.", 0],
+        ["Tue", "Easy", "30 min easy", "Effort 4/10. Very easy recovery jog.", 30],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Easy", "35 min easy + strides", "Effort 4-5/10. 4 x 20 sec strides.", 35],
+        ["Fri", "Long Run", "65 min long run", "Effort 4/10. Keep it easy.", 65],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 5, phase: "Volume Build + Tempo Introduction", start: "2026-05-29", end: "2026-06-04", total: 175, flags: [], days: [
+        ["Mon", "Easy", "30 min easy", "Effort 5/10. Conversational.", 30],
+        ["Tue", "Tempo", "50 min: 15 min tempo", "WU 15 min E4. 15 min tempo E7. CD 20 min E4.", 50],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Easy", "40 min easy", "Effort 5/10. Conversational.", 40],
+        ["Fri", "Long Run", "70 min long run", "Effort 4/10. Comfortable. Never breathless.", 70],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 6, phase: "Volume Build + Tempo Introduction", start: "2026-06-05", end: "2026-06-14", total: 195, flags: ["Time Trial"], days: [
+        ["Mon", "Easy", "30 min easy", "Effort 5/10. Conversational.", 30],
+        ["Tue", "Easy", "30 min easy", "Effort 4/10. Tempo replaced. Keep fresh for Sat.", 30],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Easy", "30 min easy + strides", "Effort 4/10. 4 x 20 sec strides. Pre-TT shake-out.", 30],
+        ["Fri", "Long Run", "75 min long run", "Effort 4/10. Benchmark: can you hold a full conversation?", 75],
+        ["Sat", "5K TT", "5K Time Trial #1", "E9/10. WU 10 min. Race 5K all-out. CD 10 min. Baseline check.", 30]
+      ]},
+      { week: 7, phase: "Volume Build + Tempo Introduction", start: "2026-06-15", end: "2026-06-21", total: 205, flags: [], days: [
+        ["Mon", "Easy", "30 min easy", "Effort 5/10. Conversational.", 30],
+        ["Tue", "Tempo", "60 min: 25 min tempo", "WU 15 min E4. 25 min tempo E7-8. CD 20 min E4.", 60],
+        ["Wed", "Rest", "Rest or cross-train", "Optional 30 min low-impact.", 0],
+        ["Thu", "Easy", "45 min easy", "Effort 5/10. Easy and relaxed.", 45],
+        ["Fri", "Long Run", "75 min long run", "Effort 4/10. Add terrain if available.", 75],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 8, phase: "Volume Build + Tempo Introduction", start: "2026-06-22", end: "2026-06-28", total: 155, flags: ["Recovery"], days: [
+        ["Mon", "Rest", "Rest", "Recovery week. Mandatory.", 0],
+        ["Tue", "Tempo", "45 min: 15 min tempo", "WU 15 min E4. 15 min tempo E7. CD 15 min E4.", 45],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Easy", "35 min easy + strides", "Effort 4/10. 4 x 20 sec strides.", 35],
+        ["Fri", "Long Run", "65 min long run", "Effort 4/10. Recovery long run. Very relaxed.", 65],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 9, phase: "Volume Build + Tempo Introduction", start: "2026-06-29", end: "2026-07-06", total: 235, flags: ["Time Trial"], days: [
+        ["Mon", "Easy", "40 min easy", "Effort 5/10. Conversational.", 40],
+        ["Tue", "Easy", "30 min easy", "Effort 4/10. Tempo replaced. Keep fresh for Sat.", 30],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Easy", "35 min easy + strides", "Effort 4/10. 4 x 20 sec strides. Pre-TT shake-out.", 35],
+        ["Fri", "Long Run", "78 min long run", "Effort 4/10. Longest run yet. Stay patient.", 78],
+        ["Sat", "5K TT", "5K Time Trial #2", "E9/10. WU 10 min. Race 5K all-out. CD 10 min. Compare to TT #1.", 30]
+      ]},
+      { week: 10, phase: "Race-Specific Fitness", start: "2026-07-07", end: "2026-07-13", total: 225, flags: [], days: [
+        ["Mon", "Easy", "40 min easy", "Effort 5/10. Conversational.", 40],
+        ["Tue", "Tempo", "65 min: 25 min tempo", "WU 15 min E4. 25 min tempo E8. CD 25 min E4.", 65],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Workout", "55 min: 6 x 800m", "WU 15 min E4. 6 x 800m E8-9. 90 sec jog rest. CD 15 min E4.", 55],
+        ["Fri", "Long Run", "80 min long run", "Effort 4/10. Steady and controlled.", 80],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 11, phase: "Race-Specific Fitness", start: "2026-07-14", end: "2026-07-20", total: 245, flags: ["Time Trial"], days: [
+        ["Mon", "Easy", "40 min easy + strides", "Effort 5/10. 4 x 20 sec strides.", 40],
+        ["Tue", "Easy", "30 min easy", "Effort 4/10. Tempo replaced. Keep fresh for Sat.", 30],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Easy", "35 min easy + strides", "Effort 4/10. 4 x 20 sec strides. Pre-TT shake-out.", 35],
+        ["Fri", "Long Run", "82 min long run", "Effort 4/10. Add hills if possible.", 82],
+        ["Sat", "5K TT", "5K Time Trial #3", "E9/10. WU 10 min. Race 5K all-out. CD 10 min. Peak fitness check.", 30]
+      ]},
+      { week: 12, phase: "Race-Specific Fitness", start: "2026-07-21", end: "2026-07-27", total: 258, flags: [], days: [
+        ["Mon", "Easy", "38 min easy", "Effort 5/10. Conversational.", 38],
+        ["Tue", "Tempo", "70 min: 3 x 10 min tempo", "WU 15 min E4. 3 x 10 min tempo E8. 2 min jog recovery. CD 15 min E4.", 70],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Workout", "58 min: 3 x 1 mile", "WU 15 min E4. 3 x 1 mi E8-9. 3 min rest. CD 15 min. Sub-18 predictor.", 58],
+        ["Fri", "Long Run", "88 min long run", "Effort 4/10. Longest run of the plan. Stay relaxed.", 88],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 13, phase: "Race-Specific Fitness", start: "2026-07-28", end: "2026-08-03", total: 215, flags: ["Recovery", "Time Trial"], days: [
+        ["Mon", "Rest", "Rest", "Recovery week. Taper begins.", 0],
+        ["Tue", "Easy", "30 min easy", "Effort 4/10. Tempo replaced. Keep fresh for Sat.", 30],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Easy", "30 min easy + strides", "Effort 4/10. 4 x 20 sec strides. Pre-TT shake-out.", 30],
+        ["Fri", "Long Run", "70 min long run", "Effort 4/10. Easy and relaxed.", 70],
+        ["Sat", "5K TT", "5K Time Trial #4", "E9/10. WU 10 min. Race 5K all-out. CD 10 min. Taper fitness check.", 30]
+      ]},
+      { week: 14, phase: "Taper & Transition", start: "2026-08-04", end: "2026-08-10", total: 183, flags: [], days: [
+        ["Mon", "Easy", "30 min easy", "Effort 5/10. Conversational.", 30],
+        ["Tue", "Tempo", "50 min: 15 min tempo", "WU 15 min E4. 15 min tempo E7. CD 20 min E4. Feel good, not forced.", 50],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Workout", "43 min: 4 x 400m + strides", "WU 15 min E4. 4 x 400m E8-9. CD 15 min. 4 x 20 sec strides.", 43],
+        ["Fri", "Long Run", "65 min long run", "Effort 4/10. Comfortable and confident.", 65],
+        ["Sat", "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0]
+      ]},
+      { week: 15, phase: "Taper & Transition", start: "2026-08-11", end: "2026-08-17", total: 170, flags: ["Time Trial"], days: [
+        ["Mon", "Easy", "25 min easy + strides", "Effort 4/10. Easy. 4 x 20 sec strides.", 25],
+        ["Tue", "Easy", "25 min easy", "Effort 4/10. Tempo replaced. Keep fresh for Sat.", 25],
+        ["Wed", "Rest", "Rest", "Full recovery.", 0],
+        ["Thu", "Easy", "25 min easy + strides", "Effort 4/10. Stay loose. 4 x 20 sec strides.", 25],
+        ["Fri", "Long Run", "55 min long run", "Effort 4/10. Easy. XC camp starts next week.", 55],
+        ["Sat", "5K TT", "5K Time Trial #5", "E9/10. WU 10 min. Race 5K all-out. CD 10 min. Final read before XC season.", 30]
+      ]}
+    ];
+
+    plan.length = 0;
+    plan.push(...buildGuidedPlan());
+
+    const PLAN_START = "2026-05-04";
+    const PLAN_END = "2026-08-16";
+    const storeKey = "ezra-xc-plan-2026-v3";
+    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const state = {
+      selectedDate: clampDate(toISO(new Date())),
+      filter: "all",
+      currentWorkoutId: null,
+      progress: loadProgress()
+    };
+
+    const byId = (id) => document.getElementById(id);
+    const allWorkouts = plan.flatMap((week) => week.days.map((day, index) => makeWorkout(week, day, index, addDays(week.start, index))));
+
+    function localDate(iso) {
+      const [year, month, day] = iso.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function toISO(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function addDays(iso, amount) {
+      const date = localDate(iso);
+      date.setDate(date.getDate() + amount);
+      return toISO(date);
+    }
+
+    function formatDate(iso) {
+      return localDate(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+
+    function isWithin(iso, start, end) {
+      return iso >= start && iso <= end;
+    }
+
+    function clampDate(iso) {
+      if (iso < PLAN_START) return PLAN_START;
+      if (iso > PLAN_END) return PLAN_END;
+      return iso;
+    }
+
+    function buildGuidedPlan() {
+      const schedule = [
+        { phase: "Aerobic Base", flags: [], days: [easyRun("Mon", 25), easyStrides("Tue", 30, 4), recoveryDay("Wed"), easyStrides("Thu", 30, 4, 6), easyRun("Fri", 25), longRun(65), restDayGuided("Sun")] },
+        { phase: "Aerobic Base", flags: [], days: [easyRun("Mon", 25), easyStrides("Tue", 35, 4), recoveryDay("Wed"), easyStrides("Thu", 30, 4, 6), easyRun("Fri", 30), longRun(70), restDayGuided("Sun")] },
+        { phase: "Aerobic Base", flags: [], days: [easyRun("Mon", 30), easyStrides("Tue", 40, 4, 4, "Optional: 10 min controlled steady running. It should feel controlled and relaxed, not hard."), recoveryDay("Wed", true), easyStrides("Thu", 40, 6), easyRun("Fri", 30), longRun(70), restDayGuided("Sun")] },
+        { phase: "Aerobic Base", flags: ["Recovery"], days: [restDayGuided("Mon"), easyStrides("Tue", 30, 4, 4, "Optional steady segment should feel controlled and relaxed, not hard."), recoveryDay("Wed"), easyStrides("Thu", 35, 4), easyRun("Fri", 25), longRun(65), restDayGuided("Sun")] },
+        { phase: "Volume + Tempo", flags: [], days: [easyRun("Mon", 30), tempoWorkout("Tue", 15, "15 min tempo", 35), recoveryDay("Wed"), intervalWorkout("Thu", "6 x 200m", 30, "Light Intervals", "Run fast but controlled. Focus on form and rhythm. Do not sprint the first rep. Use full recovery between reps."), easyRun("Fri", 35), longRun(70), restDayGuided("Sun")] },
+        { phase: "Volume + Tempo", flags: ["Time Trial"], days: [easyRun("Mon", 30), easyRun("Tue", 30, "No tempo. No workout intensity."), recoveryDay("Wed"), easyStrides("Thu", 30, 4), easyRun("Fri", 30), timeTrialDay(1), restDayGuided("Sun")] },
+        { phase: "Volume + Tempo", flags: [], days: [easyRun("Mon", 30), tempoWorkout("Tue", 25, "25 min tempo", 45), recoveryDay("Wed", true), intervalWorkout("Thu", "4 x 400m", 30, "Light Intervals", "Run fast but controlled. Focus on form and rhythm. Do not sprint the first rep. Use full recovery between reps."), easyRun("Fri", 40), longRun(75), restDayGuided("Sun")] },
+        { phase: "Volume + Tempo", flags: ["Recovery"], days: [restDayGuided("Mon"), tempoWorkout("Tue", 15, "15 min tempo", 35), recoveryDay("Wed"), easyStrides("Thu", 35, 4), easyRun("Fri", 30), longRun(65), restDayGuided("Sun")] },
+        { phase: "Volume + Tempo", flags: ["Time Trial"], days: [easyRun("Mon", 40), easyRun("Tue", 30, "No tempo. No workout intensity."), recoveryDay("Wed"), easyStrides("Thu", 35, 4), easyRun("Fri", 35), timeTrialDay(2), restDayGuided("Sun")] },
+        { phase: "Race-Specific Fitness", flags: [], days: [easyRun("Mon", 40), tempoWorkout("Tue", 25, "25 min tempo", 45), recoveryDay("Wed"), intervalWorkout("Thu", "6 x 800m", 45, "Interval Workout", "Hard but controlled. First rep should feel manageable. Last rep should feel hard but not sloppy. Do not sprint early. Prioritize consistent pacing."), easyRun("Fri", 35), longRun(80), restDayGuided("Sun")] },
+        { phase: "Race-Specific Fitness", flags: ["Time Trial"], days: [easyStrides("Mon", 40, 4), easyRun("Tue", 30, "No tempo. No workout intensity."), recoveryDay("Wed"), easyStrides("Thu", 35, 4), easyRun("Fri", 35), timeTrialDay(3), restDayGuided("Sun")] },
+        { phase: "Race-Specific Fitness", flags: [], days: [easyRun("Mon", 38), tempoWorkout("Tue", 30, "3 x 10 min tempo with short easy recovery", 50), recoveryDay("Wed"), intervalWorkout("Thu", "3 x 1 mile", 45, "Interval Workout", "Hard but controlled. First rep should feel manageable. Last rep should feel hard but not sloppy. Do not sprint early. Prioritize consistent pacing."), easyRun("Fri", 35), longRun(88), restDayGuided("Sun")] },
+        { phase: "Race-Specific Fitness", flags: ["Recovery", "Time Trial"], days: [restDayGuided("Mon"), easyRun("Tue", 30, "No tempo. No workout intensity."), recoveryDay("Wed"), easyStrides("Thu", 30, 4), easyRun("Fri", 30), timeTrialDay(4), restDayGuided("Sun")] },
+        { phase: "Taper + Transition", flags: [], days: [easyRun("Mon", 30), tempoWorkout("Tue", 15, "15 min tempo", 35), recoveryDay("Wed"), intervalWorkout("Thu", "4 x 400m", 30, "Speed Workout", "Run fast but controlled. Keep the effort sharp, not forced. Do not sprint the first rep. Use full recovery between reps."), easyRun("Fri", 30), longRun(65), restDayGuided("Sun")] },
+        { phase: "Taper + Transition", flags: ["Time Trial"], days: [easyStrides("Mon", 25, 4), easyRun("Tue", 25, "No tempo. No workout intensity."), recoveryDay("Wed"), easyStrides("Thu", 25, 4), easyRun("Fri", 25), timeTrialDay(5), restDayGuided("Sun")] }
+      ];
+
+      return Array.from({ length: 15 }, (_, index) => {
+        const weekNumber = index + 1;
+        const start = addDays("2026-05-04", index * 7);
+        const week = schedule[index];
+        return {
+          week: weekNumber,
+          phase: week.phase,
+          start,
+          end: addDays(start, 6),
+          total: week.days.reduce((sum, day) => sum + (day.minutes || 0), 0),
+          flags: week.flags,
+          days: week.days
+        };
+      });
+    }
+
+    function easyRun(label, minutes, note) {
+      const notes = note ? [["Notes", [note]]] : [];
+      return guidedDay(label, "Easy", `${minutes} min easy run`, minutes, [
+        ["Run", [
+          `Run ${minutes} minutes easy and conversational.`,
+          "You should be able to talk in full sentences.",
+          "Do not push pace."
+        ]],
+        ...notes
+      ]);
+    }
+
+    function easyStrides(label, minutes, strideCount, maxStrideCount, extraNote) {
+      const strideLabel = maxStrideCount && maxStrideCount !== strideCount ? `${strideCount}-${maxStrideCount}` : String(strideCount);
+      const notes = extraNote ? [["Notes", [extraNote]]] : [];
+      return guidedDay(label, "Easy", `${minutes} min easy + ${strideLabel} strides`, minutes, [
+        ["Run", [
+          `Run ${minutes} minutes easy and conversational.`,
+          "You should be able to talk in full sentences.",
+          "Do not push pace."
+        ]],
+        ["Strides", [
+          `Finish with ${strideLabel} strides.`,
+          "Strides: 20 seconds of smooth fast running with full recovery between reps.",
+          "Stay relaxed. Do not sprint."
+        ]],
+        ...notes
+      ]);
+    }
+
+    function recoveryDay(label, optionalCrossTraining = false) {
+      return guidedDay(label, "Rest", "Rest or optional easy", 0, [
+        ["Run", ["Default is full rest."]],
+        ["Notes", [
+          optionalCrossTraining ? "Optional: 20-30 min very easy jog or low-impact cross-training." : "Optional: 20-30 min very easy jog.",
+          "If tired, take full rest."
+        ]]
+      ]);
+    }
+
+    function restDayGuided(label) {
+      return guidedDay(label, "Rest", "Full rest day", 0, [
+        ["Run", ["Full rest day."]],
+        ["Notes", ["Optional walking or light mobility only."]]
+      ]);
+    }
+
+    function tempoWorkout(label, tempoMinutes, workout, totalMinutes) {
+      return guidedDay(label, "Tempo", `${workout}`, totalMinutes, [
+        ["Warm-Up", [
+          "10 min easy jog."
+        ]],
+        ["Workout", [
+          workout + ".",
+          "Tempo should feel comfortably hard.",
+          "You can say a few words, but not full sentences.",
+          "Do not race the tempo.",
+          "Stay controlled."
+        ]],
+        ["Cool-Down", [
+          "10 min easy jog."
+        ]]
+      ]);
+    }
+
+    function intervalWorkout(label, workout, totalMinutes, type, guidance) {
+      return guidedDay(label, "Interval", workout, totalMinutes, [
+        ["Warm-Up", [
+          "10 min easy jog."
+        ]],
+        ["Workout", [
+          workout + ".",
+          guidance
+        ]],
+        ["Cool-Down", [
+          "10 min easy jog."
+        ]]
+      ]);
+    }
+
+    function longRun(minutes) {
+      return guidedDay("Sat", "Long Run", `${minutes} min long run`, minutes, [
+        ["Run", [
+          `Run ${minutes} minutes easy at effort 4/10.`,
+          "You should not feel breathless.",
+          "Focus on time, not pace."
+        ]]
+      ]);
+    }
+
+    function timeTrialDay(trialNumber) {
+      return guidedDay("Sat", "5K TT", `5K Time Trial #${trialNumber}`, 30, [
+        ["Warm-Up", [
+          "10 min easy jog."
+        ]],
+        ["Race", [
+          "5K time trial, hard controlled effort.",
+          "Start controlled, then build effort."
+        ]],
+        ["Cool-Down", [
+          "10 min easy jog."
+        ]]
+      ]);
+    }
+
+    function guidedDay(label, type, title, minutes, sections) {
+      return { label, type, title, minutes, sections };
+    }
+
+    function instructionText(sections) {
+      return sections.map(([heading, items]) => `${heading}: ${items.join(" ")}`).join(" ");
+    }
+
+    function instructionHtml(sections) {
+      return `<div class="instruction-block">${sections.map(([heading, items]) => `
+        <div class="instruction-section">
+          <h3>${escapeHtml(heading)}</h3>
+          <ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function mondayFor(iso) {
+      const date = localDate(iso);
+      const day = date.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      date.setDate(date.getDate() + diff);
+      return toISO(date);
+    }
+
+    function sundayFor(iso) {
+      return addDays(mondayFor(iso), 6);
+    }
+
+    function datesInRange(start, end) {
+      const dates = [];
+      let cursor = localDate(start);
+      const last = localDate(end);
+      while (cursor <= last) {
+        dates.push(toISO(cursor));
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      return dates;
+    }
+
+    function firstDateForDay(dates, dayIndex) {
+      return dates.find((iso) => localDate(iso).getDay() === dayIndex);
+    }
+
+    function lastDateForDay(dates, dayIndex) {
+      return dates.filter((iso) => localDate(iso).getDay() === dayIndex).pop();
+    }
+
+    function restDay(label) {
+      return [label, "Rest", "Rest", "Full recovery day.", 0];
+    }
+
+    function openDay(label) {
+      return [label, "Open", "No scheduled workout", "Use this as a rest, mobility, or family day.", 0];
+    }
+
+    function normalizeWeek(week) {
+      const dates = datesInRange(week.start, week.end);
+      const isTimeTrialWeek = week.days.some((day) => day[1] === "5K TT");
+      const workoutsByDate = new Map();
+
+      const assign = (iso, day) => {
+        if (iso && isWithin(iso, week.start, week.end)) workoutsByDate.set(iso, day);
+      };
+
+      assign(firstDateForDay(dates, 1), week.days[0]);
+      assign(firstDateForDay(dates, 2), week.days[1]);
+      assign(firstDateForDay(dates, 4), week.days[3]);
+
+      if (isTimeTrialWeek) {
+        assign(lastDateForDay(dates, 6), week.days[5]);
+        const friday = firstDateForDay(dates, 5);
+        if (friday) assign(friday, openDay("Fri"));
+      } else {
+        assign(firstDateForDay(dates, 6), week.days[4]);
+        const friday = firstDateForDay(dates, 5);
+        if (friday) assign(friday, openDay("Fri"));
+      }
+
+      dates.forEach((iso) => {
+        const dayIndex = localDate(iso).getDay();
+        if (dayIndex === 0 || dayIndex === 3) {
+          workoutsByDate.set(iso, restDay(dayNames[dayIndex]));
+        }
+      });
+
+      return dates.map((iso, index) => {
+        const day = workoutsByDate.get(iso) || openDay(dayNames[localDate(iso).getDay()]);
+        return makeWorkout(week, day, index, iso);
+      });
+    }
+
+    function displayWeekGroups() {
+      const groups = new Map();
+      allWorkouts
+        .slice()
+        .sort((a, b) => a.actualDate.localeCompare(b.actualDate))
+        .forEach((workout) => {
+          const start = mondayFor(workout.actualDate);
+          if (!groups.has(start)) {
+            groups.set(start, {
+              start,
+              end: sundayFor(workout.actualDate),
+              workouts: []
+            });
+          }
+          groups.get(start).workouts.push(workout);
+        });
+      return Array.from(groups.values());
+    }
+
+    function makeWorkout(week, day, index, actualDate) {
+      const label = Array.isArray(day) ? day[0] : day.label;
+      const type = Array.isArray(day) ? day[1] : day.type;
+      const title = Array.isArray(day) ? day[2] : day.title;
+      const sections = Array.isArray(day) ? [["Instructions", [day[3]]]] : day.sections;
+      const details = Array.isArray(day) ? day[3] : instructionText(sections);
+      const minutes = Array.isArray(day) ? day[4] : day.minutes;
+      const iso = actualDate || addDays(week.start, index);
+      return {
+        id: `w${week.week}-${iso}`,
+        week: week.week,
+        phase: week.phase,
+        weekStart: week.start,
+        weekEnd: week.end,
+        weekTotal: week.total,
+        weekFlags: week.flags,
+        planLabel: label,
+        actualDate: iso,
+        calendarLabel: dayNames[localDate(iso).getDay()],
+        type,
+        title,
+        details,
+        sections,
+        minutes,
+        index
+      };
+    }
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(storeKey)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(storeKey, JSON.stringify(state.progress));
+    }
+
+    function entryFor(id) {
+      return state.progress[id] || {};
+    }
+
+    function setDone(id, done) {
+      const current = entryFor(id);
+      state.progress[id] = { ...current, done, completedAt: done ? new Date().toISOString() : "" };
+      saveProgress();
+      render();
+    }
+
+    function typeClass(type) {
+      const low = type.toLowerCase();
+      if (low.includes("5k")) return "tt";
+      if (low.includes("long")) return "long";
+      if (low.includes("tempo")) return "tempo";
+      if (low.includes("workout") || low.includes("interval")) return "workout";
+      if (low.includes("rest") || low.includes("open")) return "rest";
+      return "easy";
+    }
+
+    function currentWeek() {
+      return plan.find((week) => isWithin(state.selectedDate, week.start, week.end));
+    }
+
+    function selectedWorkout() {
+      const week = currentWeek();
+      if (!week) return null;
+      const selected = allWorkouts.find((workout) => workout.actualDate === state.selectedDate);
+      if (selected) return selected;
+      const first = allWorkouts.find((workout) => workout.week === week.week);
+      return first || null;
+    }
+
+    function workoutIsHard(workout) {
+      return ["Tempo", "Workout", "5K TT"].includes(workout.type);
+    }
+
+    function renderToday() {
+      const workout = selectedWorkout();
+      const card = byId("todayCard");
+      if (!workout) {
+        card.innerHTML = `
+          <p class="eyebrow">Today</p>
+          <div class="empty">No workout is scheduled for ${formatDate(state.selectedDate)}. The plan runs May 4 to Aug 16, 2026.</div>
+        `;
+        return;
+      }
+      const entry = entryFor(workout.id);
+      const flags = workout.weekFlags.map((flag) => `<span class="badge outline">${flag}</span>`).join("");
+      const doneText = entry.done ? "Mark incomplete" : "Mark complete";
+      const noteLine = [entry.rpe, entry.result ? `TT ${entry.result}` : "", entry.notes ? "Notes saved" : ""].filter(Boolean).join(" | ");
+      card.innerHTML = `
+        <p class="eyebrow">Selected day</p>
+        <div class="today-main">
+          <div>
+            <h2 class="today-title">${workout.title}</h2>
+            <p class="today-subtitle">Week ${workout.week}, ${workout.phase} - ${formatDate(workout.actualDate)} (${workout.calendarLabel})</p>
+          </div>
+          <div class="badge-row">
+            <span class="badge ${typeClass(workout.type)}">${workout.type}</span>
+            ${flags}
+          </div>
+        </div>
+        <div class="instructions">${instructionHtml(workout.sections)}</div>
+        ${noteLine ? `<p class="week-meta">${noteLine}</p>` : ""}
+        <div class="completion">
+          <button class="primary" type="button" onclick="setDone('${workout.id}', ${entry.done ? "false" : "true"})">${doneText}</button>
+          <button type="button" onclick="openWorkout('${workout.id}')">Add notes</button>
+        </div>
+      `;
+    }
+
+    function renderStats() {
+      const scheduled = allWorkouts.filter((workout) => workout.type !== "Open" && workout.minutes > 0);
+      const completed = scheduled.filter((workout) => entryFor(workout.id).done);
+      const minutesDone = completed.reduce((sum, workout) => sum + Number(entryFor(workout.id).actualMinutes || workout.minutes || 0), 0);
+      const missed = scheduled.filter((workout) => workout.actualDate < state.selectedDate && !entryFor(workout.id).done);
+      const pct = scheduled.length ? Math.round((completed.length / scheduled.length) * 100) : 0;
+      byId("doneCount").textContent = completed.length;
+      byId("plannedCount").textContent = scheduled.length;
+      byId("minutesDone").textContent = minutesDone;
+      byId("missedCount").textContent = missed.length;
+      byId("completionMeter").style.width = `${pct}%`;
+    }
+
+    function renderWeeks() {
+      const selectedDisplayWeekStart = mondayFor(state.selectedDate);
+      const grid = byId("weekGrid");
+      const filteredWeeks = displayWeekGroups().filter((week) => {
+        if (state.filter === "current") return week.start === selectedDisplayWeekStart;
+        if (state.filter === "hard") return week.workouts.some((w) => workoutIsHard(w));
+        if (state.filter === "incomplete") return week.workouts.some((w) => w.minutes > 0 && !entryFor(w.id).done);
+        return true;
+      });
+      grid.innerHTML = filteredWeeks.map((week) => {
+        const workouts = week.workouts;
+        const planWeeks = [...new Set(workouts.map((workout) => workout.week))];
+        const phases = [...new Set(workouts.map((workout) => workout.phase))].join(" / ");
+        const flags = [...new Set(workouts.flatMap((workout) => workout.weekFlags))]
+          .map((flag) => `<span class="badge outline">${flag}</span>`)
+          .join("");
+        const plannedMinutes = workouts.reduce((sum, workout) => sum + (workout.minutes || 0), 0);
+        const days = workouts.map((workout) => {
+          const entry = entryFor(workout.id);
+          const isToday = workout.actualDate === state.selectedDate;
+          return `
+            <div class="day ${isToday ? "today" : ""} ${entry.done ? "done" : ""}">
+              <input class="check" type="checkbox" ${entry.done ? "checked" : ""} aria-label="Mark ${workout.title} complete" onchange="setDone('${workout.id}', this.checked)">
+              <div>
+                <div class="day-title">
+                  <strong>${formatDate(workout.actualDate)} ${workout.calendarLabel}</strong>
+                  <span class="badge ${typeClass(workout.type)}">${workout.type}</span>
+                </div>
+                <p><strong>${workout.title}</strong></p>
+                ${instructionHtml(workout.sections)}
+              </div>
+              <button class="mini" type="button" onclick="openWorkout('${workout.id}')">Log</button>
+            </div>
+          `;
+        }).join("");
+        return `
+          <article class="week-card ${week.start === selectedDisplayWeekStart ? "is-current" : ""}">
+            <div class="week-top">
+              <div>
+                <h3 class="week-title">${formatDate(week.start)}-${formatDate(week.end)}</h3>
+                <p class="week-meta">Plan week${planWeeks.length > 1 ? "s" : ""} ${planWeeks.join(", ")} - ${phases} - ${plannedMinutes} planned min</p>
+              </div>
+              <div class="badge-row">${flags}</div>
+            </div>
+            <div class="day-list">${days}</div>
+          </article>
+        `;
+      }).join("") || `<div class="empty">No weeks match this filter.</div>`;
+    }
+
+    function openWorkout(id) {
+      const workout = allWorkouts.find((item) => item.id === id);
+      if (!workout) return;
+      const entry = entryFor(id);
+      state.currentWorkoutId = id;
+      byId("modalTitle").textContent = `${workout.title} - ${formatDate(workout.actualDate)}`;
+      byId("modalDetails").innerHTML = instructionHtml(workout.sections);
+      byId("modalMinutes").value = entry.actualMinutes ?? workout.minutes ?? "";
+      byId("modalResult").value = entry.result || "";
+      byId("modalRpe").value = entry.rpe || "";
+      byId("modalNotes").value = entry.notes || "";
+      byId("workoutDialog").showModal();
+    }
+
+    function saveModal() {
+      const id = state.currentWorkoutId;
+      if (!id) return;
+      const existing = entryFor(id);
+      state.progress[id] = {
+        ...existing,
+        actualMinutes: byId("modalMinutes").value,
+        result: byId("modalResult").value.trim(),
+        rpe: byId("modalRpe").value,
+        notes: byId("modalNotes").value.trim()
+      };
+      saveProgress();
+      byId("workoutDialog").close();
+      render();
+    }
+
+    function exportCsv() {
+      const rows = [["Week", "Date", "Calendar Day", "Plan Day", "Type", "Workout", "Planned Minutes", "Done", "Actual Minutes", "TT Result", "Felt Like", "Notes"]];
+      allWorkouts.forEach((workout) => {
+        const entry = entryFor(workout.id);
+        rows.push([
+          workout.week,
+          workout.actualDate,
+          workout.calendarLabel,
+          workout.planLabel,
+          workout.type,
+          workout.title,
+          workout.minutes,
+          entry.done ? "yes" : "no",
+          entry.actualMinutes || "",
+          entry.result || "",
+          entry.rpe || "",
+          entry.notes || ""
+        ]);
+      });
+      const csv = rows.map((row) => row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "ezra_xc_progress_2026.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function render() {
+      renderToday();
+      renderStats();
+      renderWeeks();
+      document.querySelectorAll(".tab").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.filter === state.filter));
+      });
+    }
+
+    byId("datePicker").value = state.selectedDate;
+    byId("datePicker").addEventListener("change", (event) => {
+      state.selectedDate = event.target.value;
+      render();
+    });
+    byId("todayButton").addEventListener("click", () => {
+      state.selectedDate = clampDate(toISO(new Date()));
+      byId("datePicker").value = state.selectedDate;
+      render();
+    });
+    byId("exportButton").addEventListener("click", exportCsv);
+    byId("resetButton").addEventListener("click", () => {
+      if (confirm("Reset all completion marks, notes, and time-trial results?")) {
+        state.progress = {};
+        saveProgress();
+        render();
+      }
+    });
+    byId("modalSave").addEventListener("click", saveModal);
+    document.querySelectorAll(".tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.filter = button.dataset.filter;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
